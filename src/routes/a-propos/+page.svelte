@@ -63,7 +63,7 @@
 	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
 		<div class="md:col-span-5">
 			<img
-				src="/fiona-benguigui-sophrologue-charenton.jpg"
+				src="/fiona-benguigui-sophrologue-charenton.png"
 				alt="Fiona Benguigui, sophrologue à Charenton-le-Pont"
 				width="869"
 				height="1390"
