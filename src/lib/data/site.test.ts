@@ -11,7 +11,7 @@ describe('local business SEO data', () => {
 			name: "La Bulle Calme",
 			url: 'https://labullecalme.fr',
 			telephone: '+33786002485',
-			email: 'AvidanB1704@gmail.com',
+			email: 'FionaLBC@gmail.com',
 			address: {
 				'@type': 'PostalAddress',
 				postalCode: '94220',
@@ -29,7 +29,7 @@ describe('local business SEO data', () => {
 
 	test('exposes crawlable contact links', () => {
 		expect(site.phoneHref).toBe('tel:+33786002485');
-		expect(site.emailHref).toBe('mailto:AvidanB1704@gmail.com');
+		expect(site.emailHref).toBe('mailto:FionaLBC@gmail.com');
 		expect(site.mapsUrl).toContain('Charenton-le-Pont');
 	});
 });

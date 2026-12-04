@@ -2,8 +2,10 @@
 
 :root {
 	--ease-sophro: cubic-bezier(0.22, 1, 0.36, 1);
-	--transition-soft: 400ms var(--ease-sophro);
-	--transition-medium: 400ms var(--ease-sophro);
+	/* Sine in-out: a breath speeds up then slows, it never snaps at the turn. */
+	--ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	interpolate-size: allow-keywords;
 }
 
 @theme {
@@ -69,29 +71,35 @@
 	--spacing-section-gap-desktop: 60px;
 	--spacing-section-gap-mobile: 32px;
 
-	--font-headline-display: 'EB Garamond', serif;
-	--font-headline-lg: 'EB Garamond', serif;
-	--font-headline-md: 'EB Garamond', serif;
-	--font-body-lg: Inter, sans-serif;
-	--font-body-md: Inter, sans-serif;
-	--font-label-md: Inter, sans-serif;
+	--font-headline-display: 'Fraunces', Georgia, serif;
+	--font-headline-lg: 'Fraunces', Georgia, serif;
+	--font-headline-md: 'Fraunces', Georgia, serif;
+	--font-body-lg: 'Figtree', system-ui, sans-serif;
+	--font-body-md: 'Figtree', system-ui, sans-serif;
+	--font-label-md: 'Figtree', system-ui, sans-serif;
 
-	--text-headline-display: 48px;
-	--text-headline-display--line-height: 1.2;
-	--text-headline-display--letter-spacing: -0.01em;
-	--text-headline-display--font-weight: 500;
+	--text-headline-hero: clamp(2.75rem, 5.6vw, 5.25rem);
+	--text-headline-hero--line-height: 1.02;
+	--text-headline-hero--letter-spacing: -0.02em;
+	--text-headline-hero--font-weight: 350;
 
-	--text-headline-lg: 36px;
-	--text-headline-lg--line-height: 1.3;
-	--text-headline-lg--font-weight: 500;
+	--text-headline-display: clamp(2.5rem, 4.4vw, 4rem);
+	--text-headline-display--line-height: 1.06;
+	--text-headline-display--letter-spacing: -0.015em;
+	--text-headline-display--font-weight: 400;
+
+	--text-headline-lg: clamp(2rem, 3.4vw, 3rem);
+	--text-headline-lg--line-height: 1.1;
+	--text-headline-lg--letter-spacing: -0.01em;
+	--text-headline-lg--font-weight: 400;
 
 	--text-headline-lg-mobile: 28px;
 	--text-headline-lg-mobile--line-height: 1.3;
 	--text-headline-lg-mobile--font-weight: 500;
 
-	--text-headline-md: 24px;
-	--text-headline-md--line-height: 1.4;
-	--text-headline-md--font-weight: 500;
+	--text-headline-md: 1.5rem;
+	--text-headline-md--line-height: 1.25;
+	--text-headline-md--font-weight: 400;
 
 	--text-body-lg: 18px;
 	--text-body-lg--line-height: 1.6;
@@ -101,10 +109,11 @@
 	--text-body-md--line-height: 1.6;
 	--text-body-md--font-weight: 400;
 
-	--text-label-md: 14px;
-	--text-label-md--line-height: 1;
-	--text-label-md--letter-spacing: 0.05em;
+	--text-label-md: 15px;
+	--text-label-md--line-height: 1.2;
 	--text-label-md--font-weight: 600;
+
+	--animate-breathe: breathe 10s var(--ease-breath) infinite;
 }
 
 html {
@@ -113,6 +122,43 @@ html {
 
 body {
 	@apply bg-background text-on-background font-body-md antialiased;
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	/* Fraunces: rounded "soft" terminals; ignored by Figtree. */
+	font-variation-settings: 'SOFT' 100;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 3px;
+}
+
+/* 4 s inhale, 6 s exhale: the bubble is a real breathing guide.
+   --breath scales the amplitude (0 = still, 1 = full breath); being a registered
+   property it can transition, so layers join or leave the breath without a jump. */
+@property --breath {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 1;
+}
+
+@keyframes breathe {
+	0%,
+	100% {
+		transform: scale(calc(1 - 0.06 * var(--breath)));
+	}
+	40% {
+		transform: scale(calc(1 + 0.04 * var(--breath)));
+	}
+}
+
+.breath-follow {
+	--breath: 0;
+	transition: --breath 1.6s var(--ease-breath);
+}
+
+.guiding .breath-follow {
+	--breath: 1;
 }
 
 main {
@@ -127,49 +173,69 @@ a,
 button,
 [role='button'],
 .material-symbols-outlined {
-	transition:
-		color var(--transition-soft),
-		background-color var(--transition-soft),
-		border-color var(--transition-soft),
-		transform var(--transition-soft),
-		box-shadow var(--transition-medium),
-		opacity var(--transition-soft),
-		filter var(--transition-soft);
+	transition-property: color, background-color, border-color, text-decoration-color, box-shadow, transform;
+	transition-duration: 200ms;
+	transition-timing-function: ease;
 }
 
+/* CSS-only page entrance: runs from the server HTML, no hidden content while JS loads. */
 .page-shell {
-	opacity: 0;
-	transform: translateY(10px);
-	transition: opacity 400ms var(--ease-sophro), transform 400ms var(--ease-sophro);
-	will-change: opacity, transform;
+	animation: page-in 320ms var(--ease-sophro) both;
 }
 
-.page-shell.page-visible {
-	opacity: 1;
-	transform: translateY(0);
-}
-
-.soft-reveal {
-	opacity: 0;
-	transform: translateY(18px);
-	animation: softReveal 400ms var(--ease-sophro) forwards;
-}
-
-.soft-card {
-	will-change: transform, box-shadow, background-color;
-}
-
-@keyframes softReveal {
+@keyframes page-in {
 	from {
 		opacity: 0;
-		transform: translateY(18px);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0);
+		transform: translateY(8px);
 	}
 }
+
+/* Page change (View Transitions). The header stays put, the indicator slides,
+   the old page fades out while the new one plays its own .page-shell entrance. */
+.site-header {
+	view-transition-name: site-header;
+}
+
+.nav-indicator {
+	view-transition-name: nav-indicator;
+}
+
+::view-transition-group(nav-indicator) {
+	animation-duration: 420ms;
+	animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-group(site-header) {
+	animation: none;
+}
+
+::view-transition-old(root) {
+	animation: page-out 160ms ease-out both;
+}
+
+::view-transition-new(root) {
+	animation: none;
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+/* FAQ accordions open smoothly where ::details-content is supported, instantly elsewhere. */
+.faq::details-content {
+	block-size: 0;
+	overflow: hidden;
+	transition:
+		block-size 300ms var(--ease-sophro),
+		content-visibility 300ms allow-discrete;
+}
+
+.faq[open]::details-content {
+	block-size: auto;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
 	html {
@@ -183,6 +249,12 @@ button,
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
+	}
+
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
 }
 

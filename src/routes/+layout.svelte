@@ -5,8 +5,7 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import { buildLocalBusinessJsonLd, buildPersonJsonLd } from '$lib/data/site';
 	import { page } from '$app/state';
-	import { afterNavigate } from '$app/navigation';
-	import { onMount } from 'svelte';
+	import { onNavigate } from '$app/navigation';
 	import { dev } from '$app/environment';
 	import { injectAnalytics } from '@vercel/analytics/sveltekit';
 
@@ -14,18 +13,16 @@
 
 	let { children } = $props();
 	const jsonLd = [buildLocalBusinessJsonLd(), buildPersonJsonLd()];
-	let isPageVisible = $state(false);
 
-	onMount(() => {
-		requestAnimationFrame(() => {
-			isPageVisible = true;
-		});
-	});
-
-	afterNavigate(() => {
-		isPageVisible = false;
-		requestAnimationFrame(() => {
-			isPageVisible = true;
+	// View Transitions: the nav indicator slides between links and the old page fades out.
+	// Skipped on same-route navigations (?mois= on /rendez-vous) and where unsupported.
+	onNavigate((navigation) => {
+		if (!document.startViewTransition || navigation.from?.route.id === navigation.to?.route.id) return;
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
 		});
 	});
 </script>
@@ -40,8 +37,11 @@
 </a>
 <Header currentPath={page.url.pathname} />
 <main id="main-content" class="pt-20">
-	<div class="page-shell" class:page-visible={isPageVisible}>
-		{@render children()}
-	</div>
+	<!-- Keyed on the route, not the URL: ?mois= changes on /rendez-vous keep the form state. -->
+	{#key page.route.id}
+		<div class="page-shell">
+			{@render children()}
+		</div>
+	{/key}
 </main>
 <Footer />

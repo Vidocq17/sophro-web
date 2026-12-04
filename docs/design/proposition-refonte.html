@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposition de refonte · La Bulle Calme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,300..600,100&display=swap" rel="stylesheet">
+<style>
+:root {
+	--sage: #516354;
+	--sage-deep: #394b3d;
+	--sage-mist: #bfd3c1;
+	--sage-pale: #d3e8d5;
+	--rose: #f6dce1;
+	--rose-deep: #eac5c8;
+	--plum: #6d595e;
+	--paper: #fbf9f6;
+	--paper-2: #f5f3f1;
+	--ink: #1b1c1a;
+	--muted: #434843;
+	--line: #c3c8c1;
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--serif: 'Fraunces', Georgia, serif;
+	--sans: 'Figtree', system-ui, sans-serif;
+	--wrap: min(1200px, 100% - 2.5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.serif { font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-weight: 400; letter-spacing: -0.015em; }
+
+/* Header */
+header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 85%, transparent); backdrop-filter: blur(12px); }
+header nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 2rem; }
+.logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-size: 1.35rem; color: var(--sage-deep); white-space: nowrap; }
+.logo i { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--sage-mist) 60%, var(--sage) 100%); box-shadow: 9px 6px 0 -5px var(--rose-deep); }
+.links { display: flex; gap: 1.75rem; list-style: none; padding: 0; font-size: .95rem; }
+.links a { text-decoration: none; color: var(--muted); }
+.links a:hover, .links a[aria-current] { color: var(--sage-deep); }
+.links a[aria-current] { text-decoration: underline; text-decoration-color: var(--rose-deep); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.6rem; border-radius: 999px; font: 600 .95rem var(--sans); text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; transition: background-color .3s var(--ease), transform .3s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--sage); color: #fff; }
+.btn-primary:hover { background: var(--sage-deep); }
+.btn-soft { background: var(--rose); color: var(--plum); }
+.btn-soft:hover { background: var(--rose-deep); }
+.btn-ghost { background: transparent; color: var(--sage-deep); box-shadow: inset 0 0 0 1.5px var(--sage-mist); }
+.btn-ghost:hover { background: var(--sage-pale); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; min-height: calc(100svh - 76px); padding-block: 3rem 4rem; }
+.hero h1 { font: 500 1rem/1.4 var(--sans); color: var(--plum); margin-bottom: 1.25rem; }
+.hero .display { font-size: clamp(2.8rem, 6.2vw, 5.4rem); line-height: 1.02; color: var(--sage-deep); margin-bottom: 1.75rem; font-weight: 350; }
+.hero p.lead { max-width: 34rem; color: var(--muted); font-size: 1.15rem; margin-bottom: 2.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* The breathing bubble: the one memorable element */
+.bubble-stage { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 560px); justify-self: center; }
+.ring { position: absolute; inset: 0; border-radius: 50%; animation: breathe 10s var(--ease) infinite; }
+.ring.r1 { background: radial-gradient(circle, transparent 55%, color-mix(in srgb, var(--rose) 80%, transparent) 56%, transparent 72%); }
+.ring.r2 { inset: 6%; background: var(--sage-pale); opacity: .55; animation-delay: -.4s; }
+.ring.r3 { inset: 13%; background: radial-gradient(circle at 30% 25%, #fff, var(--sage-mist)); opacity: .7; animation-delay: -.8s; }
+.photo { position: relative; width: 64%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; animation: breathe 10s var(--ease) infinite; animation-delay: -1.2s; box-shadow: 0 30px 60px -20px rgba(57, 75, 61, .35); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.float { position: absolute; border-radius: 50%; background: var(--rose-deep); animation: drift 14s ease-in-out infinite; }
+.float.f1 { width: 9%; aspect-ratio: 1; top: 8%; right: 10%; }
+.float.f2 { width: 5%; aspect-ratio: 1; bottom: 14%; left: 6%; background: var(--sage-mist); animation-duration: 18s; }
+@keyframes breathe { 0%, 100% { transform: scale(.94); } 40% { transform: scale(1.04); } }
+@keyframes drift { 50% { transform: translate(-10px, -16px); } }
+
+.guide { position: absolute; bottom: -.5rem; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.guide-word { font-size: 1.6rem; color: var(--sage-deep); min-height: 2.2rem; transition: opacity .6s var(--ease); }
+.guide-word:empty { opacity: 0; }
+
+/* Sections */
+section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+h2.serif { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; color: var(--sage-deep); }
+.intro { color: var(--muted); max-width: 30rem; margin-top: 1rem; }
+
+/* Accompagnements: editorial list, sticky heading */
+.accomp { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; }
+.accomp-head { position: sticky; top: 120px; }
+.accomp-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.accomp-list a { display: grid; grid-template-columns: 18px 1fr; gap: 1.25rem; padding: 1.75rem .5rem; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color .4s var(--ease); }
+.accomp-list a:hover { background: var(--paper-2); }
+.accomp-list .dot { width: 14px; height: 14px; border-radius: 50%; margin-top: .65rem; background: var(--sage-mist); transition: transform .4s var(--ease); }
+.accomp-list li:nth-child(even) .dot { background: var(--rose-deep); }
+.accomp-list a:hover .dot { transform: scale(1.6); }
+.accomp-list h3 { font-size: 1.6rem; color: var(--sage-deep); margin-bottom: .35rem; }
+.accomp-list p { color: var(--muted); max-width: 36rem; }
+
+/* Séance steps: a real sequence */
+.steps-band { background: var(--sage); color: #fff; border-radius: clamp(2rem, 6vw, 5rem); width: min(1320px, 100% - 1.5rem); margin-inline: auto; }
+.steps-band h2.serif { color: #fff; }
+.steps-band .intro { color: var(--sage-pale); }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3.5rem; counter-reset: s; }
+.steps li { counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--sage-pale); color: var(--sage-deep); font: 400 1.4rem var(--serif); font-variation-settings: 'SOFT' 100; margin-bottom: 1.25rem; }
+.steps h3 { font-size: 1.45rem; margin-bottom: .5rem; }
+.steps p { color: var(--sage-pale); }
+
+/* Testimonials: organic offset */
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; align-items: start; }
+.quotes figure { background: var(--rose); border-radius: 2.5rem 2.5rem 2.5rem .6rem; padding: 2.25rem; }
+.quotes figure:nth-child(2) { margin-top: 4rem; background: var(--sage-pale); border-radius: 2.5rem 2.5rem .6rem 2.5rem; }
+.quotes figure:nth-child(3) { margin-top: 1.5rem; }
+.quotes blockquote { font-size: 1.3rem; line-height: 1.45; color: var(--ink); }
+.quotes figcaption { margin-top: 1.25rem; font-weight: 600; color: var(--plum); }
+
+/* Zone */
+.zone { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
+.cities { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin-top: 2rem; }
+.cities li { padding: .55rem 1.1rem; border-radius: 999px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); font-size: .95rem; }
+.cities li:first-child { background: var(--sage); color: #fff; box-shadow: none; font-weight: 600; }
+.card { background: var(--rose); border-radius: 3rem; padding: clamp(2rem, 4vw, 3rem); }
+.card dl { display: grid; gap: 1.25rem; }
+.card dt { font-size: .9rem; color: var(--plum); }
+.card dd { font-size: 1.15rem; color: var(--ink); }
+.card dd a { text-decoration-color: var(--plum); text-underline-offset: 4px; }
+
+/* Final CTA */
+.cta { text-align: center; }
+.cta-bubble { width: min(680px, 100%); margin-inline: auto; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 12%; background: radial-gradient(circle at 35% 30%, #fff 0, var(--sage-pale) 45%, var(--sage-mist) 100%); }
+.cta-bubble p { color: var(--muted); max-width: 26rem; }
+
+footer { background: var(--paper-2); padding-block: 4rem 2rem; font-size: .95rem; color: var(--plum); }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+.foot h2 { font: 600 .95rem var(--sans); color: var(--sage-deep); margin-bottom: .9rem; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--sage-deep); text-decoration: underline; }
+.legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .85rem; }
+
+@media (max-width: 900px) {
+	.links { display: none; }
+	header nav { gap: 1rem; }
+	header .btn { padding: 0 1.1rem; font-size: .875rem; }
+	.logo { font-size: 1.15rem; }
+	.hero, .accomp, .zone { grid-template-columns: 1fr; gap: 2.5rem; }
+	.hero { min-height: 0; padding-top: 1.5rem; }
+	.bubble-stage { order: -1; width: min(82%, 380px); }
+	.accomp-head { position: static; }
+	.steps, .quotes, .foot { grid-template-columns: 1fr; }
+	.quotes figure:nth-child(n) { margin-top: 0; }
+	.cta-bubble { aspect-ratio: auto; border-radius: 3rem; padding: 3rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+	html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header>
+	<nav class="wrap" aria-label="Navigation principale">
+		<a class="logo" href="#"><i aria-hidden="true"></i>La Bulle Calme</a>
+		<ul class="links">
+			<li><a href="#" aria-current="page">Accueil</a></li>
+			<li><a href="#">Pourquoi consulter ?</a></li>
+			<li><a href="#accompagnements">Accompagnements</a></li>
+			<li><a href="#">À propos</a></li>
+			<li><a href="#zone">Contact</a></li>
+		</ul>
+		<a class="btn btn-primary" href="#rdv">Prendre rendez-vous</a>
+	</nav>
+</header>
+
+<main>
+	<div class="wrap hero">
+		<div>
+			<h1>Fiona Benguigui, sophrologue à Charenton-le-Pont</h1>
+			<p class="display serif">Retrouver le calme, une respiration à la fois.</p>
+			<p class="lead">Stress, sommeil, émotions : je vous accompagne chez vous, dans l'est parisien, ou en visioconférence. Les séances ont lieu en soirée, de 18 h à 22 h.</p>
+			<div class="actions">
+				<a class="btn btn-primary" href="#rdv">Prendre rendez-vous</a>
+				<a class="btn btn-ghost" href="#">Découvrir la sophrologie</a>
+			</div>
+		</div>
+
+		<div class="bubble-stage">
+			<div class="ring r1" aria-hidden="true"></div>
+			<div class="ring r2" aria-hidden="true"></div>
+			<div class="ring r3" aria-hidden="true"></div>
+			<span class="float f1" aria-hidden="true"></span>
+			<span class="float f2" aria-hidden="true"></span>
+			<div class="photo"><img src="../../static/fiona-benguigui-sophrologue-charenton.png" alt="Portrait de Fiona Benguigui, sophrologue"></div>
+			<div class="guide">
+				<p class="guide-word serif" id="guide-word" aria-live="polite"></p>
+				<button class="btn btn-soft" id="guide-btn" type="button">Respirer une minute avec moi</button>
+			</div>
+		</div>
+	</div>
+
+	<section id="accompagnements">
+		<div class="wrap accomp">
+			<div class="accomp-head">
+				<h2 class="serif">Pour quoi venir me voir&nbsp;?</h2>
+				<p class="intro">Chaque accompagnement part de ce que vous vivez aujourd'hui. On avance à votre rythme, séance après séance.</p>
+				<p style="margin-top:2rem"><a class="btn btn-ghost" href="#">Tous les accompagnements</a></p>
+			</div>
+			<ul class="accomp-list">
+				<li><a href="#"><span class="dot"></span><div><h3 class="serif">Stress et anxiété</h3><p>Réguler votre système nerveux, relâcher les tensions et canaliser vos pensées pour retrouver un calme durable.</p></div></a></li>
+				<li><a href="#"><span class="dot"></span><div><h3 class="serif">Sommeil et fatigue</h3><p>Retrouver des nuits réparatrices en travaillant sur l'endormissement et l'épuisement chronique.</p></div></a></li>
+				<li><a href="#"><span class="dot"></span><div><h3 class="serif">Émotions</h3><p>Accueillir vos émotions sans jugement et mieux vivre avec la colère, la tristesse ou la peur.</p></div></a></li>
+				<li><a href="#"><span class="dot"></span><div><h3 class="serif">Prévention du burn-out</h3><p>Repérer les signes d'épuisement professionnel et reconstruire vos limites avant la rupture.</p></div></a></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="steps-band">
+		<div class="wrap">
+			<h2 class="serif">Comment se passe un accompagnement</h2>
+			<p class="intro">Pas besoin de savoir méditer ni d'être souple. Il suffit d'être là.</p>
+			<ol class="steps">
+				<li><h3 class="serif">On se parle</h3><p>Un premier échange par téléphone pour comprendre ce qui vous amène et ce que vous attendez.</p></li>
+				<li><h3 class="serif">On pratique</h3><p>Chez vous ou en visio : respiration, détente musculaire, visualisation. Une heure, assis ou debout.</p></li>
+				<li><h3 class="serif">Vous continuez seul</h3><p>Vous repartez avec des exercices courts, à refaire au quotidien quand vous en avez besoin.</p></li>
+			</ol>
+		</div>
+	</section>
+
+	<section>
+		<div class="wrap">
+			<h2 class="serif">Ce qu'ils en disent</h2>
+			<div class="quotes">
+				<figure><blockquote class="serif">« Grâce aux exercices de respiration, j'ai enfin pu gérer mon stress au travail sans me laisser déborder. »</blockquote><figcaption>Sophie L.</figcaption></figure>
+				<figure><blockquote class="serif">« J'ai consulté pour des problèmes de sommeil. Après 5 séances, je dors enfin profondément. »</blockquote><figcaption>Marc A.</figcaption></figure>
+				<figure><blockquote class="serif">« Elle m'a beaucoup aidée pour mon concours. J'ai appris à canaliser mon trac et à rester concentrée. »</blockquote><figcaption>Deborah B.</figcaption></figure>
+			</div>
+		</div>
+	</section>
+
+	<section id="zone">
+		<div class="wrap zone">
+			<div>
+				<h2 class="serif">Je viens jusqu'à vous</h2>
+				<p class="intro">Séances à domicile à Charenton-le-Pont et dans les communes voisines. Le week-end, en visioconférence ou à domicile, sur rendez-vous.</p>
+				<ul class="cities">
+					<li>Charenton-le-Pont</li><li>Saint-Maurice</li><li>Maisons-Alfort</li><li>Alfortville</li><li>Créteil</li><li>Joinville-le-Pont</li><li>Vincennes</li><li>Saint-Mandé</li>
+				</ul>
+			</div>
+			<div class="card">
+				<dl>
+					<div><dt>En semaine</dt><dd>Du lundi au vendredi, de 18 h à 22 h</dd></div>
+					<div><dt>Téléphone</dt><dd><a href="tel:+33786002485">07 86 00 24 85</a></dd></div>
+					<div><dt>E-mail</dt><dd><a href="mailto:FionaLBC@gmail.com">FionaLBC@gmail.com</a></dd></div>
+					<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/labullecalme/">@labullecalme</a></dd></div>
+				</dl>
+			</div>
+		</div>
+	</section>
+
+	<section class="cta" id="rdv">
+		<div class="wrap">
+			<div class="cta-bubble">
+				<h2 class="serif">Prêt à prendre soin de vous&nbsp;?</h2>
+				<p>Choisissez un créneau en soirée. Vous recevez une confirmation par e-mail.</p>
+				<a class="btn btn-primary" href="#">Prendre rendez-vous</a>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<div class="foot">
+			<div>
+				<a class="logo" href="#"><i aria-hidden="true"></i>La Bulle Calme</a>
+				<p style="margin-top:.9rem">Fiona Benguigui, sophrologue à Charenton-le-Pont (94220).</p>
+			</div>
+			<div><h2>Le site</h2><ul><li><a href="#">Découvrir la sophrologie</a></li><li><a href="#">Mes accompagnements</a></li><li><a href="#">À propos de Fiona</a></li><li><a href="#">Prendre rendez-vous</a></li></ul></div>
+			<div><h2>Contact</h2><ul><li><a href="tel:+33786002485">07 86 00 24 85</a></li><li><a href="mailto:FionaLBC@gmail.com">FionaLBC@gmail.com</a></li><li><a href="#">Accès et horaires</a></li></ul></div>
+		</div>
+		<p class="legal">La sophrologie est une méthode d'accompagnement et ne se substitue pas à un avis ou à un traitement médical. © 2026 La Bulle Calme</p>
+	</div>
+</footer>
+
+<script>
+	// Guided breathing: 6 cycles of 4 s inhale / 6 s exhale, synced with the CSS 10 s rhythm.
+	const btn = document.getElementById('guide-btn');
+	const word = document.getElementById('guide-word');
+	let timers = [];
+	const stop = () => { timers.forEach(clearTimeout); timers = []; word.textContent = ''; btn.textContent = 'Respirer une minute avec moi'; };
+	btn.addEventListener('click', () => {
+		if (timers.length) return stop();
+		btn.textContent = 'Arrêter';
+		document.querySelectorAll('.ring, .photo').forEach((el) => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; });
+		for (let i = 0; i < 6; i++) {
+			timers.push(setTimeout(() => (word.textContent = 'Inspirez…'), i * 10000));
+			timers.push(setTimeout(() => (word.textContent = 'Expirez…'), i * 10000 + 4000));
+		}
+		timers.push(setTimeout(() => { stop(); word.textContent = 'Merci. Comment vous sentez-vous ?'; }, 60000));
+	});
+</script>
+</body>
+</html>

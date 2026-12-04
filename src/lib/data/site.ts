@@ -17,8 +17,9 @@ export const site = {
 	// Ancienne boîte Hostinger (désactivée) :
 	// email: 'Fiona@labullecalme.fr',
 	// emailHref: 'mailto:Fiona@labullecalme.fr',
-	email: 'AvidanB1704@gmail.com',
-	emailHref: 'mailto:AvidanB1704@gmail.com',
+	email: 'FionaLBC@gmail.com',
+	emailHref: 'mailto:FionaLBC@gmail.com',
+	instagramUrl: 'https://www.instagram.com/labullecalme/',
 	postalCode: '94220',
 	city: 'Charenton-le-Pont',
 	mapsUrl:

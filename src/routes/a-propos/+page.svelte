@@ -5,42 +5,41 @@
 	import citations from '$lib/data/citations.json';
 
 	let quoteIndex = $state(0);
-	let isQuoteVisible = $state(true);
-
-	let currentQuote = $derived(citations[quoteIndex]);
-
-	const switchQuote = () => {
-		isQuoteVisible = false;
-		window.setTimeout(() => {
-			quoteIndex = (quoteIndex + 1) % citations.length;
-			isQuoteVisible = true;
-		}, 400);
-	};
+	let previousIndex = $state(-1);
 
 	onMount(() => {
-		const interval = window.setInterval(switchQuote, 5000);
+		const interval = window.setInterval(() => {
+			previousIndex = quoteIndex;
+			quoteIndex = (quoteIndex + 1) % citations.length;
+		}, 6000);
 		return () => window.clearInterval(interval);
 	});
 
 	const values = [
 		{
-			icon: 'favorite',
 			title: 'Bienveillance',
 			description:
 				"Un accueil inconditionnel et sans jugement pour vous permettre d'être pleinement vous-même en toute sécurité."
 		},
 		{
-			icon: 'verified',
 			title: 'Rigueur',
 			description:
 				'Une pratique basée sur des protocoles éprouvés et une formation continue pour un accompagnement de haute qualité.'
 		},
 		{
-			icon: 'nature_people',
 			title: 'Épanouissement',
 			description:
 				'Vous transmettre les outils nécessaires pour que vous deveniez autonome dans votre quête de mieux-être.'
 		}
+	];
+
+	const topics = [
+		'Accompagnement personnalisé',
+		'Amélioration du quotidien',
+		'Gestion du stress',
+		'Épanouissement personnel',
+		'Gestion des émotions',
+		'Estime de soi'
 	];
 
 	const timeline = [
@@ -59,96 +58,89 @@
 	path="/a-propos"
 />
 
-<section class="py-section-gap-mobile md:py-section-gap-desktop">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
-		<div class="md:col-span-5">
-			<img
-				src="/fiona-benguigui-sophrologue-charenton.png"
-				alt="Fiona Benguigui, sophrologue à Charenton-le-Pont"
-				width="869"
-				height="1390"
-				fetchpriority="high"
-				loading="eager"
-				decoding="async"
-				class="aspect-[4/5] w-full rounded-2xl shadow-sm object-cover object-top"
-			/>
-		</div>
-		<div class="md:col-span-7 md:pl-12">
-			<span class="text-primary font-label-md text-label-md uppercase tracking-widest mb-4 block">Mon Histoire</span>
-			<h1 class="font-headline-display text-headline-display text-on-surface mb-6">Fiona Benguigui, sophrologue à Charenton-le-Pont</h1>
-			<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
-				Sophrologue et passionnée par l'humain, j'aide les personnes à retrouver leur équilibre intérieur
-				et à cultiver leur résilience face aux défis du quotidien. Mon approche mêle rigueur professionnelle et
-				douceur bienveillante.
-			</p>
-			<div class="flex flex-wrap gap-4">
-				<span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md italic">Accompagnement personnalisé</span>
-				<span class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md italic">Amélioration du quotidien</span>
-				<span class="bg-tertiary-container text-on-tertiary-container px-4 py-2 rounded-full font-label-md text-label-md italic">Gestion du Stress</span>
-				<span class="bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded-full font-label-md text-label-md italic">Épanouissement Personnel</span>
-				<span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md italic">Gestion des émotions</span>
-				<span class="bg-tertiary-container text-on-tertiary-container px-4 py-2 rounded-full font-label-md text-label-md italic">Estime de soi</span>
-			</div>
-		</div>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-12 pb-24 grid md:grid-cols-[1fr_1.15fr] gap-16 items-center">
+	<div class="relative grid place-items-center aspect-square w-full max-w-[520px]">
+		<div class="absolute inset-0 rounded-full bg-primary-fixed opacity-60" aria-hidden="true"></div>
+		<div class="absolute inset-[7%] rounded-full bg-primary-container opacity-60" aria-hidden="true"></div>
+		<img
+			src="/fiona-benguigui-sophrologue-charenton.jpg"
+			alt="Fiona Benguigui, sophrologue à Charenton-le-Pont"
+			width="869"
+			height="1390"
+			fetchpriority="high"
+			loading="eager"
+			decoding="async"
+			class="relative w-[72%] aspect-square rounded-full object-cover object-[50%_18%]"
+		/>
 	</div>
-</section>
-
-<section class="bg-surface-container-low py-10">
-	<div class="mx-auto min-h-35 px-margin-mobile text-center transition-all duration-400 ease-out opacity-100 translate-y-0">
-		<blockquote
-			aria-live="polite"
-			class="font-headline-lg text-headline-lg md:text-4xl text-secondary italic mb-6 transition-all duration-400 ease-out {isQuoteVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}"
-		>
-			"{currentQuote.text}"
-		</blockquote>
-		<cite
-			itemprop="author"
-			class="font-label-md text-label-md text-outline transition-all duration-400 ease-out {isQuoteVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}"
-		>
-			— {currentQuote.author}
-		</cite>
-	</div>
-</section>
-
-<section class="py-section-gap-mobile md:py-section-gap-desktop">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
-		<h2 class="font-headline-lg text-headline-lg text-primary mb-4 text-center">Ma Philosophie & Mes Valeurs</h2>
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-			{#each values as v (v.title)}
-				<div class="bg-surface-container-low p-10 rounded-2xl">
-					<span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true">{v.icon}</span>
-					<h3 class="font-headline-md text-headline-md mb-4">{v.title}</h3>
-					<p class="font-body-md text-body-md text-on-surface-variant">{v.description}</p>
-				</div>
+	<div>
+		<h1 class="font-headline-display text-headline-display text-on-primary-fixed-variant mb-6">Fiona Benguigui, sophrologue à Charenton-le-Pont</h1>
+		<p class="text-lg text-on-surface-variant mb-8 max-w-xl">
+			Sophrologue et passionnée par l'humain, j'aide les personnes à retrouver leur équilibre intérieur et à cultiver
+			leur résilience face aux défis du quotidien. Mon approche mêle rigueur professionnelle et douceur bienveillante.
+		</p>
+		<ul class="flex flex-wrap gap-2.5">
+			{#each topics as topic, i (topic)}
+				<li class="px-4 py-2 rounded-full text-[15px] {i % 3 === 1 ? 'bg-primary-fixed text-on-primary-fixed-variant' : i % 3 === 2 ? 'bg-surface-container-low shadow-[inset_0_0_0_1px_var(--color-outline-variant)]' : 'bg-secondary-container text-secondary'}">{topic}</li>
 			{/each}
-		</div>
+		</ul>
 	</div>
 </section>
 
-<section class="py-section-gap-mobile md:py-section-gap-desktop bg-surface-bright">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter flex flex-col md:flex-row gap-12">
-		<div class="md:w-1/3">
-			<h2 class="font-headline-lg text-headline-lg text-primary">Mon Parcours</h2>
-		</div>
-		<ol class="md:w-2/3 space-y-16">
+<section class="bg-surface-container-low py-20">
+	<!-- All quotes share one grid cell: the block keeps the tallest quote's height, so nothing below jumps.
+	     The leaving quote drifts up while the next one rises in; they cross-fade under a light blur. -->
+	<div class="grid max-w-3xl mx-auto px-margin-mobile text-center">
+		{#each citations as quote, i (i)}
+			<figure
+				aria-hidden={i !== quoteIndex}
+				class="[grid-area:1/1] self-center transition-[opacity,transform,filter,visibility] ease-(--ease-sophro) {i === quoteIndex
+					? 'opacity-100 translate-y-0 blur-none duration-700 delay-200'
+					: `invisible opacity-0 blur-[3px] duration-500 ${i === previousIndex ? '-translate-y-2' : 'translate-y-2'}`}"
+			>
+				<blockquote class="font-headline-lg text-headline-lg text-on-primary-fixed-variant mb-5">« {quote.text} »</blockquote>
+				<figcaption class="text-secondary">{quote.author}</figcaption>
+			</figure>
+		{/each}
+	</div>
+</section>
+
+<section class="py-24">
+	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+		<h2 class="font-headline-lg text-headline-lg text-on-primary-fixed-variant mb-14">Ma philosophie et mes valeurs</h2>
+		<ul class="grid md:grid-cols-3 gap-12">
+			{#each values as v, i (v.title)}
+				<li class="border-t border-outline-variant pt-7">
+					<span class="block size-3.5 rounded-full mb-5 {i === 1 ? 'bg-tertiary-container' : 'bg-primary-container'}" aria-hidden="true"></span>
+					<h3 class="font-headline-md text-headline-md text-on-primary-fixed-variant mb-3">{v.title}</h3>
+					<p class="text-on-surface-variant">{v.description}</p>
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+<section class="pb-24">
+	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter grid md:grid-cols-[1fr_1.6fr] gap-16">
+		<h2 class="font-headline-lg text-headline-lg text-on-primary-fixed-variant">Mon parcours</h2>
+		<ol class="border-t border-outline-variant">
 			{#each timeline as item (item.title)}
-				<li>
-					<span class="font-label-md text-label-md text-secondary block mb-2">{item.period}</span>
-					<h3 class="font-headline-md text-headline-md mb-3">{item.title}</h3>
-					<p class="font-body-md text-body-md text-on-surface-variant">{item.description}</p>
+				<li class="py-8 border-b border-outline-variant">
+					<p class="text-secondary mb-2">{item.period}</p>
+					<h3 class="font-headline-md text-headline-md text-on-primary-fixed-variant mb-2">{item.title}</h3>
+					<p class="text-on-surface-variant max-w-xl">{item.description}</p>
 				</li>
 			{/each}
 		</ol>
 	</div>
 </section>
 
-<section class="py-section-gap-mobile md:py-section-gap-desktop">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
-		<div class="bg-primary rounded-3xl p-12 md:p-20 text-center">
-			<h2 class="font-headline-display text-headline-display text-on-primary mb-6">Prêt à commencer votre voyage ?</h2>
-			<p class="font-body-lg text-body-lg text-on-primary/80 mb-10 max-w-2xl mx-auto">
-				Chaque séance est un pas de plus vers une vie plus sereine et consciente. Prenons le temps d'échanger sur
-				vos besoins.
+<section class="pb-24">
+	<div class="mx-auto w-[min(1320px,100%-1.5rem)] bg-primary text-on-primary rounded-[5rem] py-20 px-margin-mobile">
+		<div class="max-w-2xl mx-auto text-center">
+			<h2 class="font-headline-lg text-headline-lg mb-5">Faisons connaissance</h2>
+			<p class="text-lg text-primary-fixed mb-9">
+				Chaque séance est un pas de plus vers une vie plus sereine. Prenons le temps d'échanger sur vos besoins.
 			</p>
 			<Button href="/rendez-vous" variant="secondary">Prendre rendez-vous en ligne</Button>
 		</div>

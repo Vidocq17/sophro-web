@@ -10,38 +10,42 @@
 	path="/accompagnements"
 />
 
-<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-section-gap-mobile md:py-section-gap-desktop">
-	<span class="font-label-md text-label-md text-primary tracking-widest uppercase mb-4 block">Votre chemin vers le bien-être</span>
-	<h1 class="font-headline-display text-headline-display mb-6 max-w-3xl leading-tight">Accompagnements en sophrologie à Charenton-le-Pont</h1>
-	<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-		Chaque parcours est unique. Découvrez comment la sophrologie peut vous aider à traverser les différentes étapes
-		de votre vie avec sérénité, force et équilibre.
-	</p>
-</section>
-
-<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pb-section-gap-mobile md:pb-section-gap-desktop">
-	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-		{#each accompagnements as a (a.title)}
-			<article id={a.slug} class="bg-surface-container-low p-8 rounded-[32px] flex flex-col justify-between scroll-mt-28 hover:transform hover:scale-105 transition-all duration-300 ease-in-out">
-				<div>
-					<div class="w-16 h-16 mb-6 rounded-2xl bg-primary-container/40 flex items-center justify-center text-primary">
-						<span class="material-symbols-outlined text-4xl" aria-hidden="true">{a.icon}</span>
-					</div>
-					<h2 class="font-headline-md text-headline-md mb-4">{a.title}</h2>
-					<p class="font-body-md text-body-md text-on-surface-variant mb-6">{a.description}</p>
-				</div>
-				<a href="/rendez-vous" class="text-primary font-semibold hover:underline">Prendre rendez-vous pour cet accompagnement →</a>
-			</article>
-		{/each}
-	</div>
-</section>
-
-<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter mb-section-gap-mobile md:mb-section-gap-desktop">
-	<div class="bg-primary-container/30 rounded-[48px] p-12 md:p-24 text-center">
-		<h2 class="font-headline-lg text-headline-lg mb-6">Prêt à commencer votre voyage ?</h2>
-		<p class="font-body-lg text-body-lg text-on-primary-container mb-10 max-w-2xl mx-auto">
-			Chaque accompagnement débute par une séance de découverte pour définir vos besoins et vos objectifs personnels.
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-16 pb-24 grid md:grid-cols-[1fr_1.6fr] gap-16 items-start">
+	<div class="md:sticky md:top-30">
+		<h1 class="font-headline-display text-headline-display text-on-primary-fixed-variant mb-6">
+			Accompagnements en sophrologie à Charenton-le-Pont
+		</h1>
+		<p class="text-lg text-on-surface-variant max-w-md mb-8">
+			Chaque parcours est unique. Voici comment la sophrologie peut vous aider à traverser les différentes étapes de
+			votre vie.
 		</p>
 		<Button href="/rendez-vous">Prendre rendez-vous</Button>
+	</div>
+
+	<ul class="border-t border-outline-variant">
+		{#each accompagnements as a, i (a.slug)}
+			<li id={a.slug} class="scroll-mt-28 grid grid-cols-[18px_1fr] gap-5 py-9 px-2 border-b border-outline-variant">
+				<span class="size-3.5 mt-3 rounded-full {i % 2 ? 'bg-tertiary-container' : 'bg-primary-container'}" aria-hidden="true"></span>
+				<div>
+					<h2 class="font-headline-md text-headline-md text-on-primary-fixed-variant mb-2">{a.title}</h2>
+					<p class="text-on-surface-variant max-w-xl mb-4">{a.description}</p>
+					<a href="/rendez-vous" class="font-semibold text-primary underline decoration-tertiary-container decoration-2 underline-offset-[6px] hover:decoration-primary">
+						Réserver pour cet accompagnement
+					</a>
+				</div>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<section class="pb-24">
+	<div class="mx-auto w-[min(1320px,100%-1.5rem)] bg-primary text-on-primary rounded-[5rem] py-20 px-margin-mobile">
+		<div class="max-w-2xl mx-auto text-center">
+			<h2 class="font-headline-lg text-headline-lg mb-5">Par où commencer&nbsp;?</h2>
+			<p class="text-lg text-primary-fixed mb-9">
+				Chaque accompagnement débute par une séance de découverte pour définir vos besoins et vos objectifs.
+			</p>
+			<Button href="/rendez-vous" variant="secondary">Réserver une première séance</Button>
+		</div>
 	</div>
 </section>

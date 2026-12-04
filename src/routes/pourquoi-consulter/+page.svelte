@@ -4,18 +4,15 @@
 
 	const pillars = [
 		{
-			icon: 'air',
-			title: 'La Respiration',
+			title: 'La respiration',
 			description: 'Apprendre à utiliser votre souffle comme une ancre pour apaiser instantanément votre système nerveux.'
 		},
 		{
-			icon: 'accessibility_new',
-			title: 'La Détente Musculaire',
+			title: 'La détente musculaire',
 			description: "Pratiquez des contractions musculaires pour libérer les tensions du corps."
 		},
 		{
-			icon: 'psychology',
-			title: 'La Visualisation',
+			title: 'La visualisation',
 			description: 'Sollicitez vos ressources positives pour améliorer votre quotidien.'
 		}
 	];
@@ -27,14 +24,20 @@
 		{ title: 'Partage', description: 'Libération de la parole sur vos ressentis de la séance.' }
 	];
 
+	const audiences = [
+		{ href: '/accompagnements#stress-anxiete', label: "Gestion du stress et de l'anxiété" },
+		{ href: '/accompagnements#sommeil-fatigue', label: 'Amélioration du sommeil' },
+		{ href: '/accompagnements#preparation-examens', label: 'Préparer une échéance : examen, permis, réunion' }
+	];
+
 	const faq = [
 		{
 			q: 'Combien de séances sont nécessaires ?',
-			a: "Le nombre de séances varie selon votre objectif. En général, un protocole complet s'étalonne sur 8 à 12 séances, mais des bénéfices se font ressentir dès la première rencontre."
+			a: "Le nombre de séances varie selon votre objectif. En général, un protocole complet s'étale sur 8 à 12 séances, mais des bénéfices se font ressentir dès la première rencontre."
 		},
 		{
-			q: 'Est-ce remboursé par la Sécurité Sociale ?',
-			a: "La sophrologie n'est pas remboursée par la Sécurité Sociale, mais de plus en plus de mutuelles prennent en charge tout ou partie des séances. N'hésitez pas à vous renseigner auprès de la vôtre."
+			q: 'Est-ce remboursé par la Sécurité sociale ?',
+			a: "La sophrologie n'est pas remboursée par la Sécurité sociale, mais de plus en plus de mutuelles prennent en charge tout ou partie des séances. N'hésitez pas à vous renseigner auprès de la vôtre."
 		},
 		{
 			q: 'Faut-il une tenue particulière ?',
@@ -66,89 +69,92 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(faqJsonLd)}</script>`}
 </svelte:head>
 
-<section class="relative py-section-gap-mobile md:py-section-gap-desktop">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
-		<span class="text-primary font-label-md text-label-md uppercase tracking-widest mb-4 block">Comprendre la sophrologie</span>
-		<h1 class="font-headline-display text-headline-display text-on-surface mb-6">Pourquoi consulter une sophrologue ?</h1>
-		<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8">
-			La sophrologie est une méthode psychocorporelle conçue pour harmoniser le corps et l'esprit. Elle s'appuie sur
-			la respiration, la détente musculaire et la visualisation positive.
-		</p>
-	</div>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-16 pb-24 grid md:grid-cols-[1.3fr_1fr] gap-16 items-end">
+	<h1 class="font-headline-display text-headline-hero text-on-primary-fixed-variant">Pourquoi consulter une sophrologue ?</h1>
+	<p class="text-lg text-on-surface-variant max-w-md">
+		La sophrologie est une méthode psychocorporelle conçue pour harmoniser le corps et l'esprit. Elle s'appuie sur la
+		respiration, la détente musculaire et la visualisation positive.
+	</p>
 </section>
 
-<section class="bg-surface-container-low py-section-gap-mobile md:py-section-gap-desktop">
+<section class="bg-surface-container-low py-24">
 	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
-		<h2 class="font-headline-lg text-headline-lg text-on-surface mb-16 text-center">Qu'est-ce que la sophrologie ?</h2>
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-			{#each pillars as p (p.title)}
-				<div class="flex flex-col items-center text-center">
-					<div class="w-16 h-16 rounded-full bg-primary-container/30 flex items-center justify-center mb-6">
-						<span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">{p.icon}</span>
-					</div>
-					<h3 class="font-headline-md text-headline-md mb-4">{p.title}</h3>
-					<p class="font-body-md text-body-md text-on-surface-variant">{p.description}</p>
-				</div>
+		<h2 class="font-headline-lg text-headline-lg text-on-primary-fixed-variant mb-14">Qu'est-ce que la sophrologie ?</h2>
+		<ul class="grid md:grid-cols-3 gap-12">
+			{#each pillars as p, i (p.title)}
+				<li class="border-t border-outline-variant pt-7">
+					<span class="block size-3.5 rounded-full mb-5 {i === 1 ? 'bg-tertiary-container' : 'bg-primary-container'}" aria-hidden="true"></span>
+					<h3 class="font-headline-md text-headline-md text-on-primary-fixed-variant mb-3">{p.title}</h3>
+					<p class="text-on-surface-variant">{p.description}</p>
+				</li>
 			{/each}
-		</div>
-	</div>
-</section>
-
-<section class="py-section-gap-mobile md:py-section-gap-desktop">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
-		<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4 text-center">Pour qui est-ce fait ?</h2>
-		<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto text-center mb-10">
-			La sophrologie est une pratique accessible à tous. Que vous soyiez un enfant, un adolescend, un adulte ou un sénior, les exercices sont personnalisés selon vos capacités et vos besoins.
-		</p>
-		<ul class="flex flex-wrap justify-center gap-6">
-			<li><a class="flex items-center gap-3 text-primary hover:underline" href="/accompagnements#stress-anxiete"><span class="w-2 h-2 rounded-full bg-primary"></span>Gestion du stress et de l'anxiété</a></li>
-			<li><a class="flex items-center gap-3 text-primary hover:underline" href="/accompagnements#sommeil-fatigue"><span class="w-2 h-2 rounded-full bg-primary"></span>Amélioration du sommeil</a></li>
-			<li><a class="flex items-center gap-3 text-primary hover:underline" href="/accompagnements#preparation-examens"><span class="w-2 h-2 rounded-full bg-primary"></span>Préparation future ( examens, permis de conduire, meetings... )</a></li>
 		</ul>
 	</div>
 </section>
 
-<section class="bg-surface-bright py-section-gap-mobile md:py-section-gap-desktop">
+<section class="py-24">
+	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter grid md:grid-cols-[1fr_1.4fr] gap-16 items-center">
+		<div>
+			<h2 class="font-headline-lg text-headline-lg text-on-primary-fixed-variant mb-4">Pour qui est-ce fait ?</h2>
+			<p class="text-on-surface-variant max-w-md">
+				La sophrologie est accessible à tous : enfant, adolescent, adulte ou senior. Les exercices s'adaptent à vos
+				capacités et à vos besoins.
+			</p>
+		</div>
+		<ul class="flex flex-wrap gap-3">
+			{#each audiences as a, i (a.href)}
+				<li>
+					<a
+						class="block px-5 py-3 rounded-full transition-colors duration-200 {i === 0
+							? 'bg-primary text-on-primary hover:bg-on-primary-fixed-variant'
+							: 'bg-surface-container-low shadow-[inset_0_0_0_1px_var(--color-outline-variant)] hover:bg-primary-fixed'}"
+						href={a.href}>{a.label}</a
+					>
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+<section class="mx-auto w-[min(1320px,100%-1.5rem)] bg-primary text-on-primary rounded-[5rem] py-24">
 	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
-		<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4 text-center">Le déroulement d'une séance</h2>
-		<p class="text-on-surface-variant max-w-2xl mx-auto text-center mb-16">Un temps pour vous, d'environ une heure, structuré pour votre progression.</p>
-		<ol class="grid grid-cols-1 md:grid-cols-4 gap-4">
+		<h2 class="font-headline-lg text-headline-lg">Le déroulement d'une séance</h2>
+		<p class="text-primary-fixed mt-4">Un temps pour vous, d'environ une heure, structuré pour votre progression.</p>
+		<ol class="grid md:grid-cols-4 gap-10 mt-14">
 			{#each steps as s, i (s.title)}
-				<li class="p-6 rounded-2xl border border-outline-variant/30 text-center">
-					<div class="w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-4 font-bold" aria-hidden="true">{i + 1}</div>
+				<li>
+					<span class="grid place-items-center size-13 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-headline-md text-headline-md mb-5" aria-hidden="true">{i + 1}</span>
 					<h3 class="font-headline-md text-headline-md mb-2">{s.title}</h3>
-					<p class="text-sm text-on-surface-variant">{s.description}</p>
+					<p class="text-primary-fixed">{s.description}</p>
 				</li>
 			{/each}
 		</ol>
 	</div>
 </section>
 
-<section class="py-section-gap-mobile md:py-section-gap-desktop">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter max-w-3xl">
-		<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Vos questions fréquentes</h2>
-		<div class="space-y-4">
+<section class="py-24">
+	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter grid md:grid-cols-[1fr_1.6fr] gap-16 items-start">
+		<h2 class="font-headline-lg text-headline-lg text-on-primary-fixed-variant">Vos questions fréquentes</h2>
+		<div class="border-t border-outline-variant">
 			{#each faq as f (f.q)}
-				<details class="group cursor-pointer bg-surface-container rounded-2xl p-6">
-					<summary class="flex items-center justify-between list-none font-headline-md text-headline-md text-on-surface">
+				<details class="faq group border-b border-outline-variant">
+					<summary class="flex items-center justify-between gap-6 py-6 list-none cursor-pointer font-headline-md text-headline-md text-on-surface">
 						{f.q}
-						<span class="material-symbols-outlined transition-transform duration-300 ease-out group-open:rotate-180" aria-hidden="true">expand_more</span>
+						<span class="grid place-items-center size-9 shrink-0 rounded-full bg-secondary-container text-secondary text-xl transition-transform duration-300 ease-out group-open:rotate-45" aria-hidden="true">+</span>
 					</summary>
-					<p class="mt-4 text-on-surface-variant leading-relaxed">{f.a}</p>
+					<p class="pb-7 pr-14 text-on-surface-variant">{f.a}</p>
 				</details>
 			{/each}
 		</div>
 	</div>
 </section>
 
-<section class="py-section-gap-mobile md:py-section-gap-desktop">
-	<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
-		<div class="bg-primary-container/20 rounded-[48px] p-12 md:p-20 text-center">
-			<h2 class="font-headline-display text-headline-display text-on-surface mb-6">Prêt(e) à commencer votre voyage ?</h2>
-			<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
-				Réservez votre première séance de découverte et définissons ensemble votre chemin vers la sérénité.
-			</p>
-			<Button href="/rendez-vous">Prendre rendez-vous</Button>
-		</div>
+<section class="pb-24">
+	<div class="max-w-2xl mx-auto px-margin-mobile grid justify-items-center gap-6 text-center">
+		<h2 class="font-headline-lg text-headline-lg text-on-primary-fixed-variant">Envie d'essayer&nbsp;?</h2>
+		<p class="text-on-surface-variant max-w-[26rem]">
+			Réservez une première séance de découverte : nous définirons ensemble ce dont vous avez besoin.
+		</p>
+		<Button href="/rendez-vous">Prendre rendez-vous</Button>
 	</div>
 </section>
